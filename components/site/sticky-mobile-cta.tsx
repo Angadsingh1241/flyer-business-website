@@ -15,18 +15,18 @@ const actions = [
     icon: Phone,
   },
   {
-    href: "/pricing",
+    href: "/#packages",
     label: "Pricing",
     icon: Tag,
   },
   {
-    href: siteContent.business.whatsappHref,
+    href: `https://wa.me/${siteContent.business.whatsappNumber}`,
     label: "WhatsApp",
     icon: MessageCircleMore,
   },
   {
-    href: "/contact",
-    label: "Quote",
+    href: "/#reserve",
+    label: "Reserve",
     icon: ClipboardList,
   },
 ];

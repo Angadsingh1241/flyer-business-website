@@ -15,13 +15,13 @@ export function Logo({ className }: LogoProps) {
       className={cn("inline-flex items-center gap-3 text-left", className)}
       aria-label={`${siteContent.business.name} home`}
     >
-      <BrandMark className="h-12 w-12 shrink-0" />
+      <BrandMark className="h-11 w-11 shrink-0" />
       <span className="flex flex-col">
-        <span className="font-heading text-base font-semibold tracking-[-0.03em] text-foreground md:text-lg">
-          {siteContent.business.name}
+        <span className="font-editorial text-2xl font-bold leading-tight tracking-[-0.045em] text-[#123049]">
+          Hamilton Local
         </span>
-        <span className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
-          Design, print, deliver
+        <span className="text-[10px] font-semibold text-[#53656b]">
+          by Hamilton Flyer Delivery
         </span>
       </span>
     </Link>

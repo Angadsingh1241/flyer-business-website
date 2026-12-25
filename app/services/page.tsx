@@ -3,9 +3,7 @@ import Link from "next/link";
 import { MagazinePromo } from "@/components/site/magazine-promo";
 import { CtaBanner } from "@/components/site/cta-banner";
 import { PageHero } from "@/components/site/page-hero";
-import { PortfolioGrid } from "@/components/site/portfolio-grid";
 import { Reveal } from "@/components/site/reveal";
-import { SectionHeading } from "@/components/site/section-heading";
 import { ServiceCard } from "@/components/site/service-card";
 import { Button } from "@/components/ui/button";
 import { createPageMetadata } from "@/lib/metadata";
@@ -46,17 +44,6 @@ export default function ServicesPage() {
               <ServiceCard service={service} showDetails />
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      <section className="section-shell bg-white/60">
-        <div className="container-shell space-y-8">
-          <SectionHeading
-            eyebrow="Template gallery"
-            title="Explore our flyer design templates."
-            description={siteContent.portfolio.note}
-          />
-          <PortfolioGrid items={siteContent.portfolio.items.slice(0, 6)} />
         </div>
       </section>
 

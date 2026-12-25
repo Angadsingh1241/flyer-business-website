@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { Logo } from "@/components/site/logo";
 import { MobileNav } from "@/components/site/mobile-nav";
-import { Button } from "@/components/ui/button";
 import { siteContent } from "@/lib/site-content";
 
 export function SiteHeader() {
@@ -12,7 +11,7 @@ export function SiteHeader() {
         <Logo />
         <nav aria-label="Main navigation" className="hidden items-center gap-4 lg:flex xl:gap-6">
           {siteContent.navigation.main.map((item) => (
-            <Link key={item.href} href={item.href} className={`text-sm font-semibold text-[#091e39]/80 underline-offset-8 transition-colors hover:text-[#b26b15] hover:underline focus-visible:rounded-sm ${item.href === "/magazine" ? "mag-nav" : ""}`}>
+            <Link key={item.href} href={item.href} className="text-sm font-semibold text-[#123049]/80 underline-offset-8 transition-colors hover:text-[#21685f] hover:underline focus-visible:rounded-sm">
               {item.label}
             </Link>
           ))}
@@ -21,9 +20,7 @@ export function SiteHeader() {
           <a href={siteContent.business.phoneHref} className="hidden whitespace-nowrap text-sm font-semibold text-[#091e39] transition hover:text-[#b26b15] xl:block">
             {siteContent.business.phoneDisplay}
           </a>
-          <Button asChild variant="brand" className="min-h-11">
-            <Link href="/contact">Get a Quote</Link>
-          </Button>
+          <Link href="/#reserve" className="mag-button mag-button-solid">Reserve an ad</Link>
         </div>
         <MobileNav />
       </div>

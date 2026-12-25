@@ -64,7 +64,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
       <section className="container-shell pt-8">
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#c7d7ce] bg-[#e5eee9] p-5">
           <div><h2 className="font-sans text-lg font-bold text-[#123049]">Advertising in Hamilton Local?</h2><p className="mt-1 text-sm leading-6">Use our dedicated magazine inquiry form to choose a placement and issue package.</p></div>
-          <Link href="/magazine#reserve" className="mag-button mag-button-solid">Request a magazine ad</Link>
+          <Link href="/#reserve" className="mag-button mag-button-solid">Request a magazine ad</Link>
         </div>
       </section>
 

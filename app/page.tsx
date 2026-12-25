@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2, MapPin, MessageCircleMore, PhoneCall } from "lucide-react";
 
+import { MagazinePromo } from "@/components/site/magazine-promo";
 import { PortfolioGrid } from "@/components/site/portfolio-grid";
 import { QuoteForm } from "@/components/site/quote-form";
 import { Reveal } from "@/components/site/reveal";
@@ -10,28 +11,17 @@ import { formatCurrency } from "@/lib/utils";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Hamilton Flyer Delivery | Flyer Design, Print and Delivery",
+  title: "Hamilton Flyer Delivery | Local Flyer & Magazine Advertising",
   description: siteContent.seo.defaultDescription,
   path: "/",
 });
 
-const examples = [
-  { path: "/flyer-templates/spice-of-india-front.png", alt: "Sample restaurant flyer design", style: "left-[1%] top-[6%] w-[61%] -rotate-[8deg]" },
-  { path: "/flyer-templates/real-estate-homeowner-front.png", alt: "Sample real estate flyer design", style: "right-[2%] top-[0%] w-[43%] rotate-[7deg]" },
-  { path: "/flyer-templates/pressure-washing.png", alt: "Sample pressure washing flyer design", style: "bottom-[2%] left-[4%] w-[39%] rotate-[4deg]" },
-  { path: "/flyer-templates/renovation-construction.png", alt: "Sample renovation flyer design", style: "bottom-0 right-[15%] w-[45%] -rotate-[3deg]" },
-];
-
 function FlyerStack() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[540px]" aria-label="Examples of printed flyer design styles">
-      {examples.map(({ path, alt, style }) => (
-        <div key={path} className={`absolute overflow-hidden rounded-sm border-4 border-white bg-white shadow-paper transition-transform duration-300 hover:rotate-0 ${style}`}>
-          <div className="relative aspect-[3/4]">
-            <Image src={path} alt={alt} fill sizes="(max-width: 640px) 50vw, 285px" className="object-cover" />
-          </div>
-        </div>
-      ))}
+    <div className="home-hero-art" aria-label="Sample printed flyer artwork">
+      <div className="flyer-art"><Image src="/flyer-templates/spice-of-india-front.png" alt="Sample restaurant flyer design" fill sizes="(max-width: 640px) 43vw, 250px" className="object-contain bg-white" priority /></div>
+      <div className="flyer-art"><Image src="/flyer-templates/real-estate-homeowner-front.png" alt="Sample realtor flyer design" fill sizes="(max-width: 640px) 43vw, 250px" className="object-contain bg-white" priority /></div>
+      <div className="home-hero-note">Sample flyer designs</div>
     </div>
   );
 }
@@ -56,22 +46,28 @@ const rates = [
 export default function HomePage() {
   return (
     <>
-      <section className="relative overflow-hidden paper-grain">
-        <div className="container-shell grid items-center gap-7 py-16 md:grid-cols-[1.02fr_0.98fr] md:gap-10 md:py-24">
+      <Link href="/magazine" className="block bg-[#21685f] text-white transition hover:bg-[#19534b]">
+        <div className="container-shell flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-3 text-center text-xs font-semibold sm:text-sm">
+          <span>Introducing Hamilton Local magazine. Advertise from $99 per issue.</span>
+          <span className="inline-flex items-center gap-1 font-bold text-[#f4c45d]">Explore placements <ArrowRight size={15} aria-hidden="true" /></span>
+        </div>
+      </Link>
+      <section className="relative overflow-hidden home-hero-refined">
+        <div className="container-shell grid items-center gap-8 py-12 md:grid-cols-[1.08fr_0.92fr] md:gap-14 md:py-20">
           <Reveal className="relative z-10">
-            <p className="eyebrow text-[#a46612]">Hamilton, Ontario · Door-to-door flyer marketing</p>
-            <h1 className="mt-6 max-w-[690px] text-5xl leading-[1.02] text-foreground sm:text-6xl lg:text-[5.3rem]">
-              Your flyer, on <em className="font-normal text-[#b26b15]">every</em> doorstep that matters.
+            <p className="eyebrow text-[#a46612]">Hamilton, Ontario · Local print advertising</p>
+            <h1 className="mt-5 max-w-[690px] text-[clamp(3rem,5.7vw,5.3rem)] leading-[1.04] text-foreground">
+              Reach local customers. <em className="font-normal text-[#b26b15]">One doorstep</em> at a time.
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground md:text-xl">
-              We design, print and deliver flyers and door hangers across Hamilton — or deliver the ones you already have.
+              Target neighbourhoods across Hamilton with flyer campaigns, door hangers and our new community magazine. We handle design, printing and delivery.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#f4a43a] px-7 text-sm font-bold text-[#091e39] shadow-paper transition hover:-translate-y-0.5 hover:bg-[#ffc16d]">
-                Get a Free Quote <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                Plan a flyer campaign <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link href="/pricing" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#091e39] px-7 text-sm font-bold text-[#091e39] transition hover:bg-[#091e39] hover:text-white">
-                View Pricing
+                Flyer pricing
               </Link>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
@@ -84,17 +80,19 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={0.06}>
             <FlyerStack />
-            <p className="mt-4 text-center text-xs text-muted-foreground">Sample designs from our flyer gallery</p>
+            <p className="mt-3 text-center text-xs text-muted-foreground">Explore customizable flyer designs in our <Link href="/templates" className="underline underline-offset-4">gallery</Link>.</p>
           </Reveal>
         </div>
       </section>
+
+      <MagazinePromo />
 
       <section className="bg-[#091e39] text-white">
         <div className="container-shell py-16 md:py-20">
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="eyebrow text-[#f4a43a]">Two ways to order</p>
-              <h2 className="mt-4 max-w-2xl text-4xl leading-[1.1] text-white md:text-5xl">One simple price per home.</h2>
+              <p className="eyebrow text-[#f4a43a]">Flyer pricing</p>
+              <h2 className="mt-4 max-w-2xl text-4xl leading-[1.1] text-white md:text-5xl">Clear flyer pricing, per home.</h2>
             </div>
             <Link href="/pricing" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#f4a43a] underline decoration-[#f4a43a] underline-offset-8 hover:text-white">
               Calculate your campaign <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

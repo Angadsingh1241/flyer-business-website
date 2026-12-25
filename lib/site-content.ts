@@ -112,7 +112,7 @@ export const siteContent = {
   seo: {
     defaultTitle: "Hamilton Flyer Delivery | Design, Print and Door-to-Door Distribution",
     defaultDescription:
-      "Hamilton Flyer Delivery helps local businesses with flyer design, printing, flyer delivery, and door hanger distribution across Hamilton and nearby areas.",
+      "Hamilton Flyer Delivery helps local businesses with flyer design, printing, door-to-door distribution, door hangers, and Hamilton Local community magazine advertising.",
     keywords: [
       "Hamilton flyer delivery",
       "Hamilton flyer distribution",
@@ -121,12 +121,15 @@ export const siteContent = {
       "Hamilton flyer design",
       "Hamilton flyer marketing",
       "Hamilton local advertising",
+      "Hamilton magazine advertising",
+      "Hamilton Local community magazine",
     ],
   },
   navigation: {
     main: [
       { href: "/", label: "Home" },
       { href: "/services", label: "Services" },
+      { href: "/magazine", label: "Magazine" },
       { href: "/templates", label: "Templates" },
       { href: "/pricing", label: "Pricing" },
       { href: "/areas-served", label: "Areas" },

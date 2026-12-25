@@ -14,7 +14,7 @@ export function SiteFooter() {
             Hamilton Flyer<br />Delivery.
           </Link>
           <p className="max-w-xs text-base leading-7 text-white/70">
-            Local flyer marketing, designed, printed and delivered across Hamilton and nearby communities.
+            Local flyer and magazine advertising, designed, printed and delivered across Hamilton and nearby communities.
           </p>
           <p className="max-w-xs border-t border-white/15 pt-4 text-xs text-white/60">{siteContent.business.proofNote}</p>
         </div>
@@ -52,7 +52,7 @@ export function SiteFooter() {
       <div className="border-t border-white/15">
         <div className="container-shell flex flex-wrap justify-between gap-4 py-6 text-xs text-white/55">
           <span>© {new Date().getFullYear()} Hamilton Flyer Delivery. All rights reserved.</span>
-          <span>Design. Print. Deliver. Prices in CAD per home.</span>
+          <span>Design. Print. Deliver. Prices in CAD.</span>
         </div>
       </div>
     </footer>

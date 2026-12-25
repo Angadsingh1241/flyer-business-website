@@ -24,7 +24,7 @@ export default function PricingPage() {
     <>
       <PageHero
         eyebrow="Simple, transparent pricing"
-        title="Great local reach. Clear per-home rates."
+        title="Flyer delivery pricing, made simple."
         description="Choose our complete design, print and delivery service, or save by supplying your own printed flyers. Compare both formats and estimate your campaign in seconds."
         actions={
           <>
@@ -37,6 +37,16 @@ export default function PricingPage() {
           </>
         }
       />
+
+      <section className="container-shell pt-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#c7d7ce] bg-[#e5eee9] p-5">
+          <div>
+            <h2 className="font-sans text-lg font-bold text-[#123049]">Looking for Hamilton Local magazine advertising?</h2>
+            <p className="mt-1 text-sm leading-6">Shared magazine ad placements from $99 per issue, with design, print and distribution included.</p>
+          </div>
+          <Link href="/magazine#packages" className="mag-button mag-button-solid">See magazine packages <ArrowRight size={17} /></Link>
+        </div>
+      </section>
 
       <section className="pb-4 pt-10 md:pt-14">
         <div className="container-shell grid gap-4 md:grid-cols-2">

@@ -44,7 +44,7 @@ export default function PricingPage() {
             <h2 className="font-sans text-lg font-bold text-[#123049]">Looking for Hamilton Local magazine advertising?</h2>
             <p className="mt-1 text-sm leading-6">Shared magazine ad placements from $99 per issue, with design, print and distribution included.</p>
           </div>
-          <Link href="/magazine#packages" className="mag-button mag-button-solid">See magazine packages <ArrowRight size={17} /></Link>
+          <Link href="/#packages" className="mag-button mag-button-solid">See magazine packages <ArrowRight size={17} /></Link>
         </div>
       </section>
 

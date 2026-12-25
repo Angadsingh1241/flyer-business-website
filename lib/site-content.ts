@@ -90,7 +90,7 @@ export const siteContent = {
     name: "Hamilton Flyer Delivery",
     shortName: "Hamilton Flyer Delivery",
     tagline:
-      "Flyer design, print, and delivery for local businesses across Hamilton and nearby areas.",
+      "Hamilton Local community magazine and dedicated flyer advertising across Hamilton.",
     phoneDisplay: "(365) 275-2440",
     phoneHref: "tel:+13652752440",
     textHref:
@@ -107,12 +107,12 @@ export const siteContent = {
     siteUrl: "https://www.hamiltonflyerdelivery.com",
     responsePromise: "Local service, clear pricing, and quick replies.",
     proofNote:
-      "Gallery images show flyer design samples; campaign photos will be added as available.",
+      "Hamilton Local is accepting launch inquiries. Issue dates and circulation are subject to confirmation.",
   },
   seo: {
-    defaultTitle: "Hamilton Flyer Delivery | Design, Print and Door-to-Door Distribution",
+    defaultTitle: "Hamilton Local | Weekly Magazine Advertising in Hamilton",
     defaultDescription:
-      "Hamilton Flyer Delivery helps local businesses with flyer design, printing, door-to-door distribution, door hangers, and Hamilton Local community magazine advertising.",
+      "Advertise in Hamilton Local, a planned weekly community magazine from Hamilton Flyer Delivery. Design, printing and door-to-door distribution included. Dedicated flyer services also available.",
     keywords: [
       "Hamilton flyer delivery",
       "Hamilton flyer distribution",
@@ -127,12 +127,10 @@ export const siteContent = {
   },
   navigation: {
     main: [
-      { href: "/", label: "Home" },
-      { href: "/services", label: "Services" },
-      { href: "/magazine", label: "Magazine" },
-      { href: "/templates", label: "Templates" },
-      { href: "/pricing", label: "Pricing" },
-      { href: "/areas-served", label: "Areas" },
+      { href: "/#how-it-works", label: "How it works" },
+      { href: "/#packages", label: "Pricing" },
+      { href: "/#sample", label: "Sample issue" },
+      { href: "/services", label: "Flyer delivery" },
     ] satisfies NavLink[],
   },
   home: {

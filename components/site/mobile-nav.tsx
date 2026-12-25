@@ -43,12 +43,12 @@ export function MobileNav() {
             ))}
             <div className="mt-4 grid grid-cols-2 gap-3">
               <Button asChild variant="brand">
-                <Link href="/contact" onClick={() => setOpen(false)}>
-                  Get a Quote
+                <Link href="/#reserve" onClick={() => setOpen(false)}>
+                  Reserve an ad
                 </Link>
               </Button>
               <Button asChild variant="outline">
-                <a href={siteContent.business.whatsappHref}>Message on WhatsApp</a>
+                <a href={`https://wa.me/${siteContent.business.whatsappNumber}`}>WhatsApp</a>
               </Button>
             </div>
           </nav>

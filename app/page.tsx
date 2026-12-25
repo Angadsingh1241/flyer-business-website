@@ -1,229 +1,124 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2, MapPin, MessageCircleMore, PhoneCall } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Check, Download, MapPin, Newspaper, Paintbrush, Truck } from "lucide-react";
+import { MagazineReader } from "@/components/site/magazine-reader";
+import { MagazineBooking } from "@/components/site/magazine-booking";
+import { absoluteUrl, createPageMetadata } from "@/lib/metadata";
+import { magazine } from "@/lib/magazine";
 
-import { MagazinePromo } from "@/components/site/magazine-promo";
-import { PortfolioGrid } from "@/components/site/portfolio-grid";
-import { QuoteForm } from "@/components/site/quote-form";
-import { Reveal } from "@/components/site/reveal";
-import { siteContent } from "@/lib/site-content";
-import { formatCurrency } from "@/lib/utils";
-import { createPageMetadata } from "@/lib/metadata";
-
-export const metadata = createPageMetadata({
-  title: "Hamilton Flyer Delivery | Local Flyer & Magazine Advertising",
-  description: siteContent.seo.defaultDescription,
+const pageMetadata = createPageMetadata({
+  title: "Hamilton Local | Advertise in Hamilton's Weekly Community Magazine",
+  description: "Reach local households with Hamilton Local, a planned weekly magazine by Hamilton Flyer Delivery. Ad spaces from $99 including design, print and planned door-to-door delivery.",
   path: "/",
 });
+export const metadata = {
+  ...pageMetadata,
+  openGraph: { ...pageMetadata.openGraph, images: [{ url: absoluteUrl("/magazine/page-1.jpg"), width: 631, height: 960, alt: "Hamilton Local sample magazine cover" }] },
+  twitter: { ...pageMetadata.twitter, images: [absoluteUrl("/magazine/page-1.jpg")] },
+};
 
-function FlyerStack() {
+const steps = [
+  { icon: Newspaper, title: "Choose your ad space", text: "Pick the size that suits your business and choose one issue or a four-issue campaign." },
+  { icon: Paintbrush, title: "Approve your design", text: "Send us your logo, offer and contact details. We'll design your ad and send it to you for approval." },
+  { icon: Truck, title: "We print and deliver", text: "Your ad appears in the magazine, distributed door to door on the confirmed neighbourhood routes." },
+];
+
+const questions = [
+  ["What is Hamilton Local?", "A planned weekly print magazine featuring local businesses, offers and community content. Businesses share the cost of the magazine by purchasing advertising space, rather than paying for their own separate flyer."],
+  ["How many homes will receive each issue?", "Our launch target is 5,000 household deliveries per issue. This is a planned circulation, not an audited readership or a guarantee. We will confirm issue dates and delivery routes with you before booking."],
+  ["Do I need to create my own ad?", "No. Design, proof approval, printing and distribution are included in the package. If you already have print-ready artwork, we can review it for suitability."],
+  ["How does a four-issue package work?", "Your ad appears in four agreed issues. That represents up to 20,000 planned deliveries in total, which may include repeat households. The package price shown is the total for all four issues."],
+  ["How do I pay and confirm my booking?", "Send an advertising inquiry. We'll confirm availability, the final price including applicable taxes, and the schedule before payment. Submitting an inquiry doesn't charge you or confirm a placement."],
+];
+
+function SampleSection() {
   return (
-    <div className="home-hero-art" aria-label="Sample printed flyer artwork">
-      <div className="flyer-art"><Image src="/flyer-templates/spice-of-india-front.png" alt="Sample restaurant flyer design" fill sizes="(max-width: 640px) 43vw, 250px" className="object-contain bg-white" priority /></div>
-      <div className="flyer-art"><Image src="/flyer-templates/real-estate-homeowner-front.png" alt="Sample realtor flyer design" fill sizes="(max-width: 640px) 43vw, 250px" className="object-contain bg-white" priority /></div>
-      <div className="home-hero-note">Sample flyer designs</div>
-    </div>
+    <section id="sample" className="mag-section mag-sample scroll-mt-28">
+      <div className="container-shell grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div>
+          <p className="mag-kicker">Inside Hamilton Local</p>
+          <h2 className="mag-heading">Get to know the magazine.</h2>
+          <p className="mag-copy">Turn the pages of our eight-page sample to see how businesses, local offers and community content fit together.</p>
+          <div className="mt-7 grid gap-3">
+            <a href={magazine.samplePdf} download className="mag-download"><BookOpen size={21} /><span><strong>Sample magazine</strong><small>8-page PDF</small></span><Download size={19} /></a>
+            <a href={magazine.rateCardPdf} download className="mag-download"><Newspaper size={21} /><span><strong>Advertiser rate card</strong><small>All ad sizes and prices</small></span><Download size={19} /></a>
+          </div>
+          <p className="mt-5 text-xs leading-6 text-[#53656b]">Sample advertisers are fictional and offers are not redeemable. Final print specifications will be confirmed before launch.</p>
+        </div>
+        <MagazineReader />
+      </div>
+    </section>
   );
 }
 
-const rates = [
-  {
-    number: "01",
-    name: "Complete package",
-    detail: "We handle design, printing, and door-to-door delivery.",
-    standard: siteContent.pricing.plans[0].startingAt,
-    hanger: siteContent.pricing.plans[1].startingAt,
-  },
-  {
-    number: "02",
-    name: "Delivery only",
-    detail: "Already have printed flyers? We distribute them.",
-    standard: siteContent.pricing.plans[0].deliveryOnlyAt,
-    hanger: siteContent.pricing.plans[1].deliveryOnlyAt,
-  },
-];
-
 export default function HomePage() {
   return (
-    <>
-      <Link href="/magazine" className="block bg-[#21685f] text-white transition hover:bg-[#19534b]">
-        <div className="container-shell flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-3 text-center text-xs font-semibold sm:text-sm">
-          <span>Introducing Hamilton Local magazine. Advertise from $99 per issue.</span>
-          <span className="inline-flex items-center gap-1 font-bold text-[#f4c45d]">Explore placements <ArrowRight size={15} aria-hidden="true" /></span>
-        </div>
-      </Link>
-      <section className="relative overflow-hidden home-hero-refined">
-        <div className="container-shell grid items-center gap-8 py-12 md:grid-cols-[1.08fr_0.92fr] md:gap-14 md:py-20">
-          <Reveal className="relative z-10">
-            <p className="eyebrow text-[#a46612]">Hamilton, Ontario · Local print advertising</p>
-            <h1 className="mt-5 max-w-[690px] text-[clamp(3rem,5.7vw,5.3rem)] leading-[1.04] text-foreground">
-              Reach local customers. <em className="font-normal text-[#b26b15]">One doorstep</em> at a time.
-            </h1>
-            <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground md:text-xl">
-              Target neighbourhoods across Hamilton with flyer campaigns, door hangers and our new community magazine. We handle design, printing and delivery.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#f4a43a] px-7 text-sm font-bold text-[#091e39] shadow-paper transition hover:-translate-y-0.5 hover:bg-[#ffc16d]">
-                Plan a flyer campaign <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </Link>
-              <Link href="/pricing" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#091e39] px-7 text-sm font-bold text-[#091e39] transition hover:bg-[#091e39] hover:text-white">
-                Flyer pricing
-              </Link>
+    <div className="magazine-site magazine-first">
+      <section className="launch-hero">
+        <div className="container-shell launch-hero-grid">
+          <div className="launch-hero-copy">
+            <p className="mag-kicker flex items-center gap-2"><span className="launch-dot" /> Weekly community magazine · Hamilton, ON</p>
+            <h1>Put your business<br className="hidden xl:block" /> on local <em>doorsteps.</em></h1>
+            <p className="launch-intro">Advertise in <strong>Hamilton Local</strong>, our new weekly community magazine. Choose an ad space and we handle the design, printing and door-to-door delivery.</p>
+            <div className="launch-actions">
+              <a href="#packages" className="mag-button mag-button-solid">View ad sizes & pricing <ArrowRight size={18} /></a>
+              <a href="#sample" className="launch-text-link">Preview the magazine <ArrowUpRight size={18} /></a>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
-              <span className="inline-flex items-center gap-2"><CheckCircle2 aria-hidden="true" className="h-4 w-4 text-success" /> Design, print & delivery</span>
-              <span className="inline-flex items-center gap-2"><CheckCircle2 aria-hidden="true" className="h-4 w-4 text-success" /> Delivery-only available</span>
+            <div className="launch-stats">
+              <div><strong>5,000</strong><span>Households per issue<br />Planned delivery target</span></div>
+              <div><strong>$99</strong><span>Starting price per issue<br />Design, print & delivery</span></div>
             </div>
-            <p className="mt-7 border-t border-border pt-5 text-sm">
-              Complete standard flyer packages from <strong className="text-foreground">{formatCurrency(siteContent.pricing.plans[0].startingAt)} per home</strong>, including design and print.
-            </p>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <FlyerStack />
-            <p className="mt-3 text-center text-xs text-muted-foreground">Explore customizable flyer designs in our <Link href="/templates" className="underline underline-offset-4">gallery</Link>.</p>
-          </Reveal>
+            <p className="launch-note">Now accepting founding advertiser inquiries. Circulation and issue dates are subject to confirmation.</p>
+          </div>
+          <div className="launch-visual">
+            <div className="launch-visual-top"><span>HAMILTON LOCAL</span><span>THE SAMPLE ISSUE</span></div>
+            <div className="launch-magazine-stack">
+              <Image src="/magazine/page-4.jpg" width={631} height={960} alt="" className="launch-sheet launch-sheet-left" unoptimized />
+              <Image src="/magazine/page-2.jpg" width={631} height={960} alt="" className="launch-sheet launch-sheet-right" unoptimized />
+              <Image src="/magazine/page-1.jpg" width={631} height={960} alt="Hamilton Local sample magazine cover featuring local businesses and offers" className="launch-sheet launch-sheet-cover" priority unoptimized />
+            </div>
+            <a href="#sample" className="launch-visual-bottom"><span><BookOpen size={18} /> Browse the eight-page sample</span><ArrowUpRight size={20}/></a>
+          </div>
         </div>
       </section>
 
-      <MagazinePromo />
-
-      <section className="bg-[#091e39] text-white">
-        <div className="container-shell py-16 md:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <p className="eyebrow text-[#f4a43a]">Flyer pricing</p>
-              <h2 className="mt-4 max-w-2xl text-4xl leading-[1.1] text-white md:text-5xl">Clear flyer pricing, per home.</h2>
-            </div>
-            <Link href="/pricing" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#f4a43a] underline decoration-[#f4a43a] underline-offset-8 hover:text-white">
-              Calculate your campaign <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
+      <section id="how-it-works" className="mag-section launch-how scroll-mt-28">
+        <div className="container-shell">
+          <div className="launch-section-intro">
+            <p className="mag-kicker">How it works</p>
+            <h2 className="mag-heading">One ad. Three simple steps.</h2>
+            <p className="mag-copy">Share the cost of reaching local homes with other businesses in one professionally designed magazine.</p>
           </div>
-          <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-0">
-            {rates.map((item, index) => (
-              <div key={item.number} className={`border-t border-white/20 pt-7 md:pr-12 ${index ? "md:border-l md:pl-12" : ""}`}>
-                <p className="eyebrow text-[#f4a43a]">{item.number} / {item.name}</p>
-                <h3 className="mt-4 text-3xl text-white md:text-4xl">{item.name}</h3>
-                <p className="mt-3 text-base leading-7 text-white/70">{item.detail}</p>
-                <dl className="mt-8 grid grid-cols-2 gap-5">
-                  <div>
-                    <dt className="text-sm text-white/60">Standard flyer</dt>
-                    <dd className="mt-1 font-editorial text-4xl">{formatCurrency(item.standard)} <span className="font-sans text-sm text-white/60">/home</span></dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm text-white/60">Door hanger</dt>
-                    <dd className="mt-1 font-editorial text-4xl">{formatCurrency(item.hanger)} <span className="font-sans text-sm text-white/60">/home</span></dd>
-                  </div>
-                </dl>
-              </div>
-            ))}
+          <div className="launch-steps">
+            {steps.map(({ icon: Icon, title, text }, i) => <article key={title} className="launch-step"><div className="launch-step-top"><Icon size={29} strokeWidth={1.6} /><span>0{i+1}</span></div><h3>{title}</h3><p>{text}</p></article>)}
           </div>
-          <p className="mt-8 text-xs text-white/60">Prices in CAD per home. Final routes, quantities, specifications and applicable taxes are confirmed in your quote.</p>
+          <div className="launch-included"><Check size={20} /><span><strong>Included in every package:</strong> ad design, proof approval, full-colour printing and planned door-to-door delivery.</span></div>
         </div>
       </section>
 
-      <section className="section-shell">
-        <div className="container-shell grid gap-12 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-20">
+      <MagazineBooking><SampleSection /></MagazineBooking>
+
+      <section className="mag-section launch-faq">
+        <div className="container-shell grid gap-10 lg:grid-cols-[0.73fr_1.27fr] lg:gap-20">
           <div>
-            <p className="eyebrow text-[#a46612]">What we do</p>
-            <h2 className="mt-5 max-w-lg text-4xl leading-[1.13] md:text-5xl">Everything your local campaign needs.</h2>
-            <p className="mt-5 max-w-md">Whether you have a completed design or need help from the first idea, we make it easier to reach homes in your service area.</p>
-            <Link href="/services" className="mt-7 inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-2 decoration-[#f4a43a] underline-offset-8">
-              Explore our services <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </div>
-          <ol className="divide-y divide-border border-y border-border">
-            {siteContent.services.map((service, index) => (
-              <li key={service.slug} className="group flex items-start gap-5 py-6 md:gap-7">
-                <span className="shrink-0 font-editorial text-lg text-[#ad711e]">{String(index + 1).padStart(2, "0")}</span>
-                <div className="flex-1">
-                  <Link href="/services" className="group-hover:text-[#a46612]">
-                    <h3 className="text-2xl leading-tight md:text-3xl">{service.title}</h3>
-                  </Link>
-                  <p className="mt-2 text-sm leading-6">{service.summary}</p>
-                </div>
-                <ArrowUpRight aria-hidden="true" className="mt-2 h-5 w-5 shrink-0 text-[#a46612]" />
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="bg-[#eee8dc]">
-        <div className="container-shell py-16 md:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow text-[#a46612]">Local delivery coverage</p>
-              <h2 className="mt-5 max-w-2xl text-4xl leading-tight md:text-5xl">Across the city, street by street.</h2>
-            </div>
-            <Link href="/areas-served" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-bold text-white transition hover:bg-[#214467]">
-              Explore delivery areas <MapPin aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </div>
-          <p className="mt-10 font-editorial text-2xl leading-relaxed text-foreground/85 md:text-3xl">
-            {siteContent.serviceAreas.map((area, index) => (
-              <span key={area.slug}><span className="whitespace-nowrap">{area.name}</span>{index < siteContent.serviceAreas.length - 1 ? <span aria-hidden="true" className="mx-3 text-[#be7a1c]">/</span> : null}{" "}</span>
-            ))}
-          </p>
-          <p className="mt-6 text-sm">Choose areas or postal codes on our map to plan the most relevant campaign for your business.</p>
-        </div>
-      </section>
-
-      <section className="section-shell">
-        <div className="container-shell">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow text-[#a46612]">Our design gallery</p>
-              <h2 className="mt-5 max-w-2xl text-4xl leading-tight md:text-5xl">Built to be noticed at the door.</h2>
-              <p className="mt-4 max-w-xl">Explore real sample layouts and see what kind of flyer could work for your next local campaign.</p>
-            </div>
-            <Link href="/templates" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-foreground underline decoration-[#f4a43a] decoration-2 underline-offset-8">
-              Browse all designs <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="mt-12"><PortfolioGrid items={siteContent.portfolio.items.slice(0, 3)} /></div>
-          <p className="mt-5 text-xs">{siteContent.portfolio.note}</p>
-        </div>
-      </section>
-
-      <section className="section-shell border-t border-border bg-white/50">
-        <div className="container-shell">
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow text-[#a46612]">How it works</p>
-              <h2 className="mt-5 max-w-3xl text-4xl leading-tight md:text-5xl">Four simple steps from your idea to local doorsteps.</h2>
+            <p className="mag-kicker">Questions & coverage</p>
+            <h2 className="mag-heading">Good to know.</h2>
+            <p className="mag-copy">We plan to distribute across Hamilton neighbourhoods. Delivery routes and the weekly schedule will be agreed before you book.</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {["Hamilton Mountain", "Stoney Creek", "Ancaster", "Dundas", "West Hamilton"].map(area => <span className="mag-area" key={area}><MapPin size={14} />{area}</span>)}
             </div>
           </div>
-          <div className="grid gap-5 border-t border-border pt-7 sm:grid-cols-2 lg:grid-cols-4">
-            {siteContent.howItWorks.steps.map((step) => (
-              <div key={step.number} className="border-b border-border pb-6 lg:border-b-0">
-                <p className="eyebrow text-[#a46612]">Step {step.number}</p>
-                <h3 className="mt-5 text-2xl">{step.title}</h3>
-                <p className="mt-3 text-sm leading-6">{step.description}</p>
-              </div>
-            ))}
+          <div className="launch-questions">
+            {questions.map(([question, answer]) => <details key={question} className="group"><summary>{question}<span aria-hidden="true" className="text-xl text-[#21685f] group-open:rotate-45">+</span></summary><p>{answer}</p></details>)}
           </div>
         </div>
       </section>
-
-      <section className="section-shell bg-[#eae2d6]">
-        <div className="container-shell grid gap-10 lg:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)] lg:items-start lg:gap-16">
-          <div className="space-y-6 lg:sticky lg:top-32">
-            <p className="eyebrow text-[#a46612]">Get started</p>
-            <h2 className="text-4xl leading-tight md:text-5xl">Tell us the neighbourhoods. We’ll plan the route.</h2>
-            <p>Tell us your target location, quantity and flyer type. Your request opens in WhatsApp with the details ready to send.</p>
-            <div className="space-y-3 border-t border-border pt-6">
-              <p className="flex items-center gap-3 text-sm font-semibold text-foreground"><CheckCircle2 aria-hidden="true" className="h-4 w-4 text-success" /> Design, print and delivery available</p>
-              <p className="flex items-center gap-3 text-sm font-semibold text-foreground"><CheckCircle2 aria-hidden="true" className="h-4 w-4 text-success" /> Delivery-only packages available</p>
-              <p className="flex items-center gap-3 text-sm font-semibold text-foreground"><CheckCircle2 aria-hidden="true" className="h-4 w-4 text-success" /> Choose by area or postal code</p>
-            </div>
-            <div className="flex flex-wrap gap-4 text-sm">
-              <a href={siteContent.business.phoneHref} className="inline-flex items-center gap-2 font-semibold underline underline-offset-4"><PhoneCall className="h-4 w-4" /> {siteContent.business.phoneDisplay}</a>
-              <a href={siteContent.business.whatsappHref} className="inline-flex items-center gap-2 font-semibold underline underline-offset-4"><MessageCircleMore className="h-4 w-4" /> WhatsApp</a>
-            </div>
-          </div>
-          <QuoteForm title="Request your campaign quote" description="Share a few details. Optional campaign specifications are further down." submitLabel="Send on WhatsApp" source="homepage-form" variant="home" />
+      <section className="container-shell pb-12 md:pb-20">
+        <div className="launch-secondary">
+          <div><p className="mag-kicker">Dedicated flyer campaigns</p><h2>Prefer your own flyer?</h2><p>We also offer individual flyer and door hanger design, print and delivery.</p></div>
+          <Link href="/services" className="mag-button mag-button-outline">Explore flyer services <ArrowRight size={17} /></Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { MagazinePromo } from "@/components/site/magazine-promo";
 import { CtaBanner } from "@/components/site/cta-banner";
 import { PageHero } from "@/components/site/page-hero";
 import { PortfolioGrid } from "@/components/site/portfolio-grid";
@@ -36,6 +37,8 @@ export default function ServicesPage() {
         }
       />
 
+      <MagazinePromo />
+
       <section className="section-shell">
         <div className="container-shell grid gap-6 xl:grid-cols-2">
           {siteContent.services.map((service, index) => (
@@ -50,7 +53,7 @@ export default function ServicesPage() {
         <div className="container-shell space-y-8">
           <SectionHeading
             eyebrow="Template gallery"
-            title="Template previews are organized here so clients can browse flyer styles clearly."
+            title="Explore our flyer design templates."
             description={siteContent.portfolio.note}
           />
           <PortfolioGrid items={siteContent.portfolio.items.slice(0, 6)} />

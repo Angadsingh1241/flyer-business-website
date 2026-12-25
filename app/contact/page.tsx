@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MessageCircleMore, MessageSquareText, PhoneCall } from "lucide-react";
 
 import { PageHero } from "@/components/site/page-hero";
@@ -59,6 +60,13 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         title={siteContent.contact.heading}
         description={siteContent.contact.description}
       />
+
+      <section className="container-shell pt-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#c7d7ce] bg-[#e5eee9] p-5">
+          <div><h2 className="font-sans text-lg font-bold text-[#123049]">Advertising in Hamilton Local?</h2><p className="mt-1 text-sm leading-6">Use our dedicated magazine inquiry form to choose a placement and issue package.</p></div>
+          <Link href="/magazine#reserve" className="mag-button mag-button-solid">Request a magazine ad</Link>
+        </div>
+      </section>
 
       <section className="section-shell">
         <div className="container-shell grid gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-start">

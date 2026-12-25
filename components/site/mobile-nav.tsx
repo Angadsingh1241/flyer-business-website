@@ -19,13 +19,15 @@ export function MobileNav() {
         variant="outline"
         size="icon"
         aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        aria-controls="mobile-site-navigation"
         onClick={() => setOpen((current) => !current)}
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </Button>
       {open ? (
         <div className="absolute inset-x-0 top-full z-40 border-y border-border bg-background/98 backdrop-blur">
-          <nav className="container-shell flex flex-col gap-2 py-6">
+          <nav id="mobile-site-navigation" aria-label="Mobile navigation" className="container-shell flex max-h-[calc(100dvh-150px)] flex-col gap-2 overflow-auto py-6">
             {siteContent.navigation.main.map((item) => (
               <Link
                 key={item.href}
